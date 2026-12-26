@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>言語の立ち位置の表</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #ffffff; color: #111827; }
+  body { width: 560px; font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif; }
+  .wrap { padding: 10px 6px; }
+  h1 { font-size: 22px; margin: 0 0 8px; line-height: 30px; }
+  table { width: 548px; border-collapse: collapse; table-layout: fixed; }
+  th, td { border: 1px solid #9ca3af; text-align: center; vertical-align: middle; padding: 0; }
+  th { background: #e5e7eb; font-size: 14px; line-height: 18px; height: 60px; }
+  td { height: 62px; font-size: 16px; line-height: 21px; }
+  td.lang { font-size: 15px; font-weight: bold; text-align: left; padding-left: 3px; white-space: nowrap; }
+  td.mark { font-size: 25px; line-height: 27px; }
+  td.mark small { display: block; font-size: 13px; line-height: 15px; }
+  td.center { background: #dbeafe; }
+  tr.hl td { background: #fde68a; border-top: 3px solid #b45309; border-bottom: 3px solid #b45309; }
+  tr.hl td:first-child { border-left: 5px solid #b45309; }
+  tr.hl td:last-child { border-right: 3px solid #b45309; }
+  .legend { font-size: 16px; line-height: 24px; margin: 8px 0 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="title">言語の立ち位置（この本の整理）</h1>
+  <table>
+    <colgroup>
+      <col style="width:123px"><col style="width:58px"><col style="width:62px"><col style="width:48px">
+      <col style="width:58px"><col style="width:99px"><col style="width:100px">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>言語</th><th>手続き型</th><th>オブジェ<br>クト指向</th><th>関数型</th>
+        <th>論理型・<br>問い<br>合わせ</th><th>型</th><th>並行の<br>道具</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="legend">◎ 言語の中心　○ 普通に書ける<br>
+  △ 書けるが言語は助けない<br>
+  空欄：この本では、その言語の特徴として<br>
+  扱わない（書けないという意味ではない）<br>
+  －：この本ではその言語の並行を扱わない</p>
+</div>
+<script>
+// 強調する行。URL の ?hl=c のように指定する。指定がなければ、この値を使う
+const DEFAULT_HIGHLIGHT = "";
+
+// [id, 言語, 手続き型, オブジェクト指向, 関数型, 論理型・問い合わせ, 型, 並行の道具]
+// 印の後ろの "|" から右は、印の下に小さく出す注記
+const rows = [
+  ["c",          "C",                         "◎", "△", "△", "", "静的", "なし<br>(ライブラリ)"],
+  ["smalltalk",  "Smalltalk",                 "",  "◎", "○", "", "動的", "－"],
+  ["java",       "Java",                      "○", "◎", "○", "", "静的・<br>名前的", "スレッドと<br>ロック"],
+  ["ruby",       "Ruby",                      "○", "◎", "○", "", "動的", "－"],
+  ["javascript", "JavaScript<br>TypeScript", "○", "○|プロト<br>タイプ", "○", "", "動的／<br>静的・構造的", "イベント<br>ループ"],
+  ["go",         "Go",                        "◎", "○|継承なし", "△", "", "静的・<br>一部構造的", "goroutine<br>チャネル"],
+  ["scheme",     "Scheme",                    "○", "",  "◎", "", "動的", "－"],
+  ["ocaml",      "OCaml",                     "○", "○", "◎", "", "静的・<br>型推論", "－"],
+  ["haskell",    "Haskell",                   "",  "",  "◎|純粋", "", "静的・<br>型推論", "－"],
+  ["sql",        "SQL",                       "",  "",  "",  "◎", "静的<br>(製品による)", "－"],
+  ["prolog",     "Prolog",                    "",  "",  "",  "◎", "動的", "－"],
+  ["elixir",     "Elixir",                    "",  "",  "◎", "", "動的", "プロセスと<br>メッセージ"],
+  ["rust",       "Rust",                      "◎", "△|トレイト", "○", "", "静的・<br>所有権", "所有権で<br>競合を止める"],
+];
+
+const highlight = new URLSearchParams(location.search).get("hl") || DEFAULT_HIGHLIGHT;
+if (highlight && !rows.some((row) => row[0] === highlight)) {
+  document.getElementById("title").textContent = "hl の指定が違います: " + highlight;
+}
+
+function markCell(value) {
+  const [mark, note] = value.split("|");
+  const center = mark === "◎" ? " center" : "";
+  return `<td class="mark${center}">${mark}${note ? `<small>${note}</small>` : ""}</td>`;
+}
+
+document.getElementById("rows").innerHTML = rows
+  .map(([id, lang, p, o, f, l, type, conc]) => {
+    const cls = id === highlight ? ' class="hl"' : "";
+    const star = id === highlight ? "★ " : "";
+    return `<tr${cls}><td class="lang">${star}${lang}</td>${[p, o, f, l].map(markCell).join("")}<td>${type}</td><td>${conc}</td></tr>`;
+  })
+  .join("");
+</script>
+</body>
+</html>
