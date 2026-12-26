@@ -1,0 +1,11 @@
+bin/
+*.o
+*.s
+*.class
+*.hi
+*.cmi
+*.cmo
+*.beam
+target/
+node_modules/
+.DS_Store
