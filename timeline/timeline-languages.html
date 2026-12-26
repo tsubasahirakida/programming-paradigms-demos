@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>言語の年表</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #ffffff; color: #111827; }
+  body { width: 560px; font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif; }
+  .wrap { padding: 10px 6px; }
+  h1 { font-size: 22px; margin: 0 0 8px; line-height: 30px; }
+  table { width: 548px; border-collapse: collapse; table-layout: fixed; }
+  th, td { border: 1px solid #9ca3af; text-align: center; vertical-align: middle; padding: 0 2px; }
+  th { background: #e5e7eb; font-size: 14px; line-height: 18px; height: 46px; }
+  td { height: 46px; font-size: 16px; line-height: 20px; font-weight: bold; }
+  td.year { font-size: 15px; background: #f3f4f6; }
+  td small { display: block; font-size: 12px; line-height: 15px; font-weight: normal; }
+  td.m { background: #dbeafe; }
+  td.l { background: #dcfce7; }
+  td.s { background: #fde68a; }
+  td.p { background: #f3e8ff; }
+  td.x { background: #ffffff; border: 2px dashed #6b7280; }
+  .legend { font-size: 15px; line-height: 23px; margin: 8px 0 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>言語の年表（3本の流れと、用途の列）</h1>
+  <table>
+    <colgroup>
+      <col style="width:60px"><col style="width:122px"><col style="width:122px"><col style="width:122px"><col style="width:122px">
+    </colgroup>
+    <thead>
+      <tr><th>年</th><th>機械に<br>近い側</th><th>Lisp の側</th><th>Simula の側</th><th>用途から<br>生まれた</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="legend">年の意味は言語ごとに違う（本文の表を参照）<br>点線の枠：列に分けない言語</p>
+</div>
+<script>
+// [年, 機械に近い側, Lisp の側, Simula の側, 用途, 列に分けない]
+// 名前の後ろの "|" から右は、小さく出す注記
+const rows = [
+  ["1957", "Fortran", "", "", ""],
+  ["1958", "", "Lisp", "", ""],
+  ["1960", "Algol 60", "", "", ""],
+  ["1960<small>年代半ば</small>", "BCPL", "", "", ""],
+  ["1965", "", "", "Simula", ""],
+  ["1969", "B", "", "", ""],
+  ["1972", "C", "", "Smalltalk", "Prolog"],
+  ["1973", "", "ML", "", ""],
+  ["1974", "", "", "", "SQL|SEQUEL"],
+  ["1975", "", "Scheme", "", ""],
+  ["1979", "", "", "C++|C with Classes", ""],
+  ["1986", "", "", "", "Erlang"],
+  ["1987", "", "", "Self", ""],
+  ["1990", "", "Haskell", "", ""],
+  ["1991", null, null, null, "", "Python"],
+  ["1995", null, null, null, "", "JavaScript"],
+  ["1995", "", "", "Java ／ Ruby", ""],
+  ["1996", "", "OCaml", "", ""],
+  ["2009", "Go", "", "", ""],
+  ["2012", null, null, null, "Elixir", "TypeScript"],
+  ["2015", "Rust|1.0 の年", "", "", ""],
+];
+
+function cell(value, cls) {
+  if (!value) return "<td></td>";
+  const [name, note] = value.split("|");
+  return `<td class="${cls}">${name}${note ? `<small>${note}</small>` : ""}</td>`;
+}
+
+document.getElementById("rows").innerHTML = rows
+  .map(([year, m, l, s, p, mixed]) => {
+    const streams = mixed
+      ? `<td class="x" colspan="3">${mixed}</td>`
+      : cell(m, "m") + cell(l, "l") + cell(s, "s");
+    return `<tr><td class="year">${year}</td>${streams}${cell(p, "p")}</tr>`;
+  })
+  .join("");
+</script>
+</body>
+</html>

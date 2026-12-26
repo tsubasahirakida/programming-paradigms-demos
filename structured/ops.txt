@@ -1,0 +1,3 @@
+deposit 500
+withdraw abc
+withdraw 300
