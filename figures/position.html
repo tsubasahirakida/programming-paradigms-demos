@@ -63,7 +63,7 @@ const rows = [
   ["sql",        "SQL",                       "",  "",  "",  "◎", "静的<br>(製品による)", "－"],
   ["prolog",     "Prolog",                    "",  "",  "",  "◎", "動的", "－"],
   ["elixir",     "Elixir",                    "",  "",  "◎", "", "動的", "プロセスと<br>メッセージ"],
-  ["rust",       "Rust",                      "◎", "△|トレイト", "○", "", "静的・<br>所有権", "所有権で<br>競合を止める"],
+  ["rust",       "Rust",                      "◎", "○|継承なし", "○", "", "静的・<br>所有権", "所有権で<br>データ競合を止める"],
 ];
 
 const highlight = new URLSearchParams(location.search).get("hl") || DEFAULT_HIGHLIGHT;
